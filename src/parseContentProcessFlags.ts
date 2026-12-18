@@ -4,7 +4,7 @@ function numericArg(argv: string[], names: string[]): number | null {
   for (const name of names) {
     const equalsPrefix = `--${name}=`
     const equalsValue = argv.find((arg) => arg.startsWith(equalsPrefix))?.slice(equalsPrefix.length)
-    const flagIndex = argv.findIndex((arg) => arg === `--${name}`)
+    const flagIndex = argv.indexOf(`--${name}`)
     const value = equalsValue ?? (flagIndex >= 0 ? argv[flagIndex + 1] : null)
     if (!value || value.startsWith("--")) continue
 
