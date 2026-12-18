@@ -269,8 +269,7 @@ export async function generateMissingImage(
       `Image generation failed after ${IMAGE_GENERATION_ATTEMPTS} attempts for: ${imageKey}`,
     )
     return false
-  } else {
-    log(options.logLevel, 2, "contentProcess", `Codex image generation disabled. Prompt saved for: ${imageKey}`)
-    return false
   }
+  log(options.logLevel, 2, "contentProcess", `Codex image generation disabled. Prompt saved for: ${imageKey}`)
+  return false
 }
