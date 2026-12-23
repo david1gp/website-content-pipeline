@@ -59,7 +59,9 @@ export type ContentProcessOptions = {
   imageGenerationSize?: string
   imagePromptTemplatePrefix?: string
   contentListGeneratedBy?: string
-  /** Format the generated content list with the consuming project's Biome configuration. */
+  /** Format the generated content list with `bun fmt`, using the consuming project's settings. */
+  formatContentList?: boolean
+  /** @deprecated Use `formatContentList`. Formats with the consuming project's Biome; ignored if `formatContentList` is set. */
   formatContentListWithBiome?: boolean
 }
 
@@ -88,6 +90,7 @@ export type NormalizedContentProcessOptions = Required<
     | "imageGenerationSize"
     | "imagePromptTemplatePrefix"
     | "contentListGeneratedBy"
+    | "formatContentList"
     | "formatContentListWithBiome"
   >
 > &

@@ -10,6 +10,7 @@ import { ensureDir } from "./ensureDir.js"
 import { FrontmatterSchema } from "./FrontmatterSchema.js"
 import { findSourceImage } from "./findSourceImage.js"
 import { formatContentListWithBiome } from "./formatContentListWithBiome.js"
+import { formatContentListWithBunFmt } from "./formatContentListWithBunFmt.js"
 import { generateContentListCode } from "./generateContentListCode.js"
 import { generateMissingImage } from "./generateMissingImage.js"
 import { log } from "./log.js"
@@ -277,7 +278,12 @@ export async function contentProcess(
 
   ensureDir(dirname(config.contentListOutputPath))
   writeFileSync(config.contentListOutputPath, contentListCode, "utf-8")
-  if (config.formatContentListWithBiome) {
+  if (config.formatContentList) {
+    formatContentListWithBunFmt({
+      contentListOutputPath: config.contentListOutputPath,
+      cwd: config.cwd,
+    })
+  } else if (config.formatContentListWithBiome) {
     formatContentListWithBiome({
       contentListOutputPath: config.contentListOutputPath,
       cwd: config.cwd,

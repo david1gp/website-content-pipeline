@@ -28,7 +28,7 @@ await contentProcess({
   imageOriginalsDir: "./images",
   imageOptimizedDir: "./public/images",
   imagePromptsDir: "./src/app/content/image-prompts",
-  formatContentListWithBiome: true,
+  formatContentList: true,
 })
 ```
 
@@ -79,7 +79,8 @@ See `ContentProcessOptions` in `src/types.ts` for the full set of options. Key f
 - `sourceRemote`, `destinationRemote`: rclone remotes for bisync/publish
 - `publicContentDir`, `publicPathBase`: where raw content is copied and its public URL base
 - `optimizeImages`, `generateMissingImages`, `generateImagePrompts`: toggles
-- `formatContentListWithBiome`: opt in to run `bunx --no-install biome format --write` on the generated list, using the consuming project's Biome config at `cwd`. Requires `@biomejs/biome` to be installed by that project.
+- `formatContentList`: opt in to run `bun fmt --no-script` on the generated list in `cwd`, using the consuming project's `[fmt]` settings. Requires Bun 1.5 or later.
+- `formatContentListWithBiome` (deprecated, use `formatContentList`): runs `bunx --no-install biome format --write` on the generated list and requires `@biomejs/biome` in the consuming project. Ignored if `formatContentList` is set.
 
 ## Scripts
 
