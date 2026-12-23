@@ -18,7 +18,6 @@ public
 .vscode
 .cache
 .DS_Store
-biome.json
 bunfig.toml
 tsconfig.json
 tsconfig.lib.json
