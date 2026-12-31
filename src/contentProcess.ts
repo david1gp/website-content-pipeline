@@ -70,10 +70,6 @@ export async function contentProcess(
       })
       log(config.logLevel, 2, "contentProcess", "Sync completed.")
     } catch (syncErr) {
-      // A bisync can abort when its listing baseline is missing/stale (e.g. first
-      // run, or a prior crash). The fix in that case is a one-time --resync to
-      // re-establish the baseline, so auto-retry once with resync before giving up.
-      // (Skip the retry if this run already requested --resync.)
       if (flags.resync) {
         log(config.logLevel, 0, "contentProcess", `Sync failed: ${syncErr}. Continuing without sync.`)
         if (flags.strict) process.exit(1)
@@ -189,10 +185,6 @@ export async function contentProcess(
       missingImages.push({ imageKey, prompt: imagePrompt, targetPath })
     }
 
-    // contentProcess never mutates the source .md; frontmatter is canonicalized
-    // only via the explicit contentClean step. We read + normalize in memory to
-    // build the contentList entry, and copy the raw source to the public dir as
-    // a build artifact when (and only when) it differs from the source dir.
     const publicContentFilePath = join(config.publicContentDir, file)
     if (resolve(config.cwd, filePath) !== resolve(config.cwd, publicContentFilePath)) {
       let existingPublic: string | null = null

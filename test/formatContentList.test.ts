@@ -11,7 +11,6 @@ beforeEach(() => {
   mkdirSync(join(root, "content"), { recursive: true })
   writeFileSync(join(root, "content", "2026-05-20-post.md"), "---\ntitle: Post\n---\n\nBody.\n", "utf-8")
   writeFileSync(join(root, "bunfig.toml"), "[fmt]\nsemi = false\n", "utf-8")
-  // stand-in for the consuming project's Biome: only records that it was called
   mkdirSync(join(root, "node_modules", ".bin"), { recursive: true })
   const biome = join(root, "node_modules", ".bin", "biome")
   writeFileSync(biome, '#!/bin/sh\necho "$@" > biome-called\n', "utf-8")

@@ -1,4 +1,3 @@
-/** @deprecated Use `formatContentListWithBunFmt`. */
 export function formatContentListWithBiome(options: { contentListOutputPath: string; cwd: string }) {
   const result = Bun.spawnSync(["bunx", "--no-install", "biome", "format", "--write", options.contentListOutputPath], {
     cwd: options.cwd,

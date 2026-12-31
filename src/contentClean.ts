@@ -9,18 +9,6 @@ import { normalizeFrontmatter } from "./normalizeFrontmatter.js"
 import { parseContentFilename } from "./parseContentFilename.js"
 import type { ContentCleanResult, ContentProcessOptions } from "./types.js"
 
-/**
- * Canonicalize ("clean") the frontmatter of every source `.md` in the content dir.
- *
- * This is the explicit, opt-in counterpart to {@link contentProcess}: where
- * `contentProcess` never mutates the source files, `contentClean` deliberately
- * rewrites them into a canonical shape (normalized + derived defaults, fixed key
- * order via `matter.stringify`).
- *
- * It is pure-local on purpose — no bisync, no remote sync. The crux is the
- * `normalized !== raw` guard: re-running over already-clean content writes
- * nothing, so it never churns mtimes and is safe to run repeatedly.
- */
 export function contentClean(options: ContentProcessOptions): ContentCleanResult {
   const config = normalizeContentProcessOptions(options)
 

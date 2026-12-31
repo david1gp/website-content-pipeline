@@ -26,7 +26,6 @@ function baseOptions() {
   return {
     contentDir,
     contentSection: "ratgeber",
-    // intersolaris case: served dir IS the source dir → nothing to copy
     publicBlogDir: contentDir,
     publicContentDir: contentDir,
     imagePromptsDir: join(root, "image-prompts"),
@@ -53,11 +52,9 @@ describe("contentProcess (read-only source)", () => {
 
     const result = await contentProcess(baseOptions(), [])
 
-    // source untouched: byte-identical and mtime-stable
     expect(readFileSync(filePath, "utf-8")).toBe(beforeContent)
     expect(statSync(filePath).mtimeMs).toBe(beforeMtime)
 
-    // still a correct producer of the content list
     expect(result.entries).toHaveLength(1)
     expect(result.entries[0]?.slug).toBe("photovoltaik-grevenbroich")
     const generated = readFileSync(join(root, "contentList.ts"), "utf-8")
@@ -72,7 +69,6 @@ describe("contentProcess (read-only source)", () => {
 
     const promptFile = join(root, "image-prompts", `${FILE.replace(/\.md$/, "")}.md`)
     const prompt = readFileSync(promptFile, "utf-8")
-    // relative to the project root, POSIX, "./"-prefixed — never the absolute checkout path
     expect(prompt).toContain("Target file: ./images/1920x960_webp/2026-05-20-photovoltaik-grevenbroich.png")
     expect(prompt).not.toContain(root)
   })

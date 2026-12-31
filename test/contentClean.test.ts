@@ -5,7 +5,6 @@ import { join } from "node:path"
 import { contentClean } from "../src/contentClean.js"
 
 const FILE = "2026-05-20-photovoltaik-grevenbroich.md"
-// A deliberately messy/partial source file: derived defaults missing, legacy `alt` key, blank line gaps.
 const MESSY = `---
 title: Photovoltaik in Grevenbroich
 publishedAt: 2026-05-20
@@ -24,9 +23,7 @@ beforeEach(() => {
   mkdirSync(contentDir, { recursive: true })
 })
 
-afterEach(() => {
-  // best-effort cleanup; tmp dirs are reaped by the OS regardless
-})
+afterEach(() => {})
 
 function baseOptions() {
   return {
@@ -51,7 +48,6 @@ describe("contentClean", () => {
     expect(result.unchanged).toBe(0)
 
     const cleaned = readFileSync(join(contentDir, FILE), "utf-8")
-    // legacy `alt` is migrated to `imageAlt`, derived defaults are filled in
     expect(cleaned).toContain("imageAlt: Solaranlage auf einem Dach")
     expect(cleaned).toContain("slug: photovoltaik-grevenbroich")
     expect(cleaned).toContain("description:")
@@ -63,16 +59,13 @@ describe("contentClean", () => {
     const filePath = join(contentDir, FILE)
     writeFileSync(filePath, MESSY, "utf-8")
 
-    // first pass canonicalizes
     contentClean(baseOptions())
 
-    // pin mtime to a known past instant
     const past = new Date("2020-01-01T00:00:00Z")
     utimesSync(filePath, past, past)
     const beforeMtime = statSync(filePath).mtimeMs
     const beforeContent = readFileSync(filePath, "utf-8")
 
-    // second pass should change nothing
     const result = contentClean(baseOptions())
 
     expect(result.scanned).toBe(1)
